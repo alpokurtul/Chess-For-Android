@@ -1,0 +1,18 @@
+# Gradle / Android build çıktıları
+.gradle/
+build/
+app/build/
+*.apk
+*.aab
+*.ap_
+
+# Yerel ayarlar (Android SDK yolu vb.)
+local.properties
+
+# IDE dosyaları
+.idea/
+*.iml
+.DS_Store
+captures/
+.externalNativeBuild/
+.cxx/

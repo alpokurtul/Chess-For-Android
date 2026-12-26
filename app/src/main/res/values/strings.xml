@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Chess</string>
+    <string name="app_subtitle">Rakibini tahmin eden satranç asistanı</string>
+
+    <string name="status_my_turn">Sıra sende · %1$s</string>
+    <string name="status_opp_turn">Rakibin sırası · %1$s</string>
+    <string name="status_mate">Mat · %1$s kazandı</string>
+    <string name="status_stalemate">Pat · berabere</string>
+
+    <string name="color_white">Beyaz</string>
+    <string name="color_black">Siyah</string>
+
+    <string name="btn_color">Rengim: %1$s</string>
+    <string name="btn_new">Yeni oyun</string>
+    <string name="btn_undo">Geri al</string>
+    <string name="btn_apply">Öneriyi oyna</string>
+
+    <string name="hint_board">Sıra kimdeyse o rengin taşına, sonra hedef kareye dokun. Rakibin hamlesini de buradan gir.</string>
+
+    <string name="suggest_title">Senin için en iyi hamle</string>
+    <string name="suggest_thinking">Hesaplanıyor…</string>
+    <string name="suggest_detail">Değerlendirme %1$s · Rakibin muhtemel cevabı %2$s</string>
+    <string name="suggest_detail_eval">Değerlendirme %1$s</string>
+    <string name="suggest_waiting">Sıra rakipte. Hamleni oynadığında öneri burada çıkacak.</string>
+    <string name="predict_title_me">Hamlenden sonra rakibin muhtemel cevapları</string>
+    <string name="predict_title_opp">Rakibin muhtemel hamleleri · dokunarak oynat</string>
+    <string name="game_over">Oyun bitti</string>
+
+    <string name="moves_title">Hamleler</string>
+    <string name="no_moves_yet">Henüz hamle yok</string>
+
+    <string name="promo_title">Terfi taşı seç</string>
+    <string name="promo_queen">Vezir</string>
+    <string name="promo_rook">Kale</string>
+    <string name="promo_bishop">Fil</string>
+    <string name="promo_knight">At</string>
+    <string name="cancel">Vazgeç</string>
+</resources>
