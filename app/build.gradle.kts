@@ -1,54 +1,37 @@
-plugins {
-    id("com.android.application")
-    id("org.jetbrains.kotlin.android")
-}
+name: Build APK
 
-val ciKeystore: String? = System.getenv("KEYSTORE_PATH")
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
 
-android {
-    namespace = "com.example.chesshelper"
-    compileSdk = 34
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      ANDROID_HOME: /usr/local/lib/android/sdk
+      ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
 
-    defaultConfig {
-        applicationId = "com.example.chesshelper"
-        minSdk = 24
-        targetSdk = 34
-        versionCode = 1
-        versionName = "1.0"
-    }
+    steps:
+      - name: Kodu al
+        uses: actions/checkout@v4
 
-    signingConfigs {
-        create("ci") {
-            ciKeystore?.let { path ->
-                storeFile = file(path)
-                storePassword = System.getenv("KEYSTORE_PASSWORD")
-                keyAlias = System.getenv("KEY_ALIAS")
-                keyPassword = System.getenv("KEY_PASSWORD")
-            }
-        }
-    }
+      - name: Java 17 kur
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
 
-    buildTypes {
-        getByName("debug") {
-            signingConfig = if (ciKeystore != null) {
-                signingConfigs.getByName("ci")
-            } else {
-                signingConfigs.getByName("debug")
-            }
-        }
-    }
+      - name: Gradle 8.7 kur
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
 
-    compileOptions {
-        sourceCompatibility = JavaVersion.VERSION_17
-        targetCompatibility = JavaVersion.VERSION_17
-    }
+      - name: Debug APK derle
+        run: gradle --no-daemon assembleDebug
 
-    kotlinOptions {
-        jvmTarget = "17"
-    }
-}
-
-dependencies {
-    implementation("androidx.core:core-ktx:1.13.1")
-    implementation("androidx.activity:activity-ktx:1.9.2")
-}
+      - name: APK'yı yükle
+        uses: actions/upload-artifact@v4
+        with:
+          name: chess-debug-apk
+          path: app/build/outputs/apk/debug/app-debug.apk
